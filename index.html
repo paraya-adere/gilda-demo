@@ -3,16 +3,173 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculadora - Gilda</title>
     <style>
         body {
             background-color: blue;
             color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .calculadora {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            margin-top: 20px;
+        }
+
+        .pantalla {
+            width: 100%;
+            height: 60px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 24px;
+            text-align: right;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+
+        .botones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            width: 60px;
+            height: 60px;
+            font-size: 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        button:active {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .operador {
+            background-color: rgba(255, 165, 0, 0.5);
+        }
+
+        .operador:hover {
+            background-color: rgba(255, 165, 0, 0.7);
+        }
+
+        .igual {
+            background-color: rgba(0, 255, 0, 0.3);
+            grid-column: span 2;
+            width: 100%;
+        }
+
+        .igual:hover {
+            background-color: rgba(0, 255, 0, 0.5);
+        }
+
+        .limpiar {
+            background-color: rgba(255, 0, 0, 0.3);
+        }
+
+        .limpiar:hover {
+            background-color: rgba(255, 0, 0, 0.5);
         }
     </style>
 </head>
 <body>
     <h1>Esto es una prueba para Gilda</h1>
     <p>Este es un parrafo para Gilda</p>
+
+    <div class="calculadora">
+        <input type="text" class="pantalla" id="pantalla" readonly value="0">
+        <div class="botones">
+            <button class="limpiar" onclick="limpiar()">C</button>
+            <button onclick="borrar()">←</button>
+            <button class="operador" onclick="agregar('/')">/</button>
+            <button class="operador" onclick="agregar('*')">*</button>
+            
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button class="operador" onclick="agregar('-')">-</button>
+            
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            <button class="operador" onclick="agregar('+')">+</button>
+            
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button onclick="agregar('.')">.</button>
+            
+            <button onclick="agregar('0')">0</button>
+            <button class="igual" onclick="calcular()">=</button>
+        </div>
+    </div>
+
+    <script>
+        let pantallaActual = '0';
+        const pantalla = document.getElementById('pantalla');
+
+        function agregar(valor) {
+            if (pantallaActual === '0' && valor !== '.') {
+                pantallaActual = valor;
+            } else {
+                pantallaActual += valor;
+            }
+            actualizarPantalla();
+        }
+
+        function limpiar() {
+            pantallaActual = '0';
+            actualizarPantalla();
+        }
+
+        function borrar() {
+            if (pantallaActual.length > 1) {
+                pantallaActual = pantallaActual.slice(0, -1);
+            } else {
+                pantallaActual = '0';
+            }
+            actualizarPantalla();
+        }
+
+        function calcular() {
+            try {
+                pantallaActual = eval(pantallaActual).toString();
+                actualizarPantalla();
+            } catch (error) {
+                pantallaActual = 'Error';
+                actualizarPantalla();
+                setTimeout(() => {
+                    pantallaActual = '0';
+                    actualizarPantalla();
+                }, 1500);
+            }
+        }
+
+        function actualizarPantalla() {
+            pantalla.value = pantallaActual;
+        }
+    </script>
 </body>
 </html>
